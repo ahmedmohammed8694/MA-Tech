@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elite Deals Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00d0ff",
+                        "gold": "#FFD700",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0a0c10",
+                    },
+                    fontFamily: {
+                        "display": ["Outfit", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass {
+            background: rgba(15, 31, 35, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 208, 255, 0.3);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 208, 255, 0.4);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #1a1600 0%, #3d3300 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="sticky top-0 z-50 w-full border-b border-primary/20 bg-background-dark/80 backdrop-blur-md px-6 py-2">
+<div class="max-w-7xl mx-auto flex items-center justify-between font-mono text-[10px] uppercase tracking-widest">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span>System Status: ONLINE</span>
+</div>
+<div class="flex items-center gap-2 text-gold">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>Elite Access: ACTIVE</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-4 text-slate-400">
+<span class="text-primary/60">NODE: US-EAST-1</span>
+<span class="font-bold text-slate-100">UTC 12:45:02</span>
+</div>
+</div>
+</header>
+<nav class="w-full border-b border-slate-800 bg-background-dark px-6 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">terminal</span>
+</div>
+<h1 class="font-display text-xl font-black tracking-tight uppercase italic">Elite Command</h1>
+</div>
+<div class="flex-1 max-w-md px-8 hidden lg:block">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary">search</span>
+<input class="w-full bg-slate-900/50 border border-slate-700 rounded-lg py-2 pl-10 pr-4 focus:ring-1 focus:ring-primary focus:border-primary transition-all text-sm font-mono" placeholder="Scan Database..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 rounded-lg bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase hover:bg-primary/20 transition-all">
+                        Inventory
+                    </button>
+<div class="h-10 w-10 rounded-full border-2 border-primary p-0.5">
+<img alt="Profile avatar" class="rounded-full w-full h-full object-cover" data-alt="High-tech user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5aLT-P-xK6WZ2hS0hULImfzxxQcw8OnzcMkvGjg-DgBiwD8xtX1UtnMsZ_ZS_RkwUDSUjDJOl3ro29Ru8KnTF9MY-9eFMkZKNYPEt3sNS-9h6jZj7pGjhmMqdCBrmOiJswer_wfTcGch_KEGbV1svlafDCtnkN5v38ZxlsnETpOomMKG_JRU_QTV66d5kWWvJLZDKYqZTTt4KWpk9c84Owp_FhtrOl7xGtzou2g-Gtll9QPmZywt9RmDAG7ImI4lkM8glr1I-7Vw"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-12">
+<section class="relative overflow-hidden rounded-xl border border-primary/20 bg-slate-900/40 p-8 md:p-12">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk style circuit board patterns background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNk4IIFTAbd4iU2fS4DV3ZXMgHSsEs54rHh9aXPOXhieZMNZJHhZRuHrA3RdU6xSjnafl7w9u7ydA0GmMouenJW_ktknvEEraSgmV7n3rMxAuFjPnOcgts8VTzARkub82uoK-hSSK8D27AUXo_QWdTbED54g_-fu2nc9tWelYSLEG8ypKaNsNjdDD-RNsFcf7w8EIK9pw0P3Wnv7gPc1WVLVq8i7bSD1aZYYJuv16q8pXM-6dx2sGyh9lv1KFe4Yf-zKY_J7YtgtQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+</div>
+<div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+<div class="space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-[10px] font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">stars</span>
+                            Solar Gold Invite-Only
+                        </div>
+<h2 class="font-display text-5xl md:text-7xl font-black leading-tight">
+                            FLAGSHIP DROP:<br/>
+<span class="text-primary italic">RTX 5090 FE</span>
+</h2>
+<p class="text-slate-400 max-w-md text-lg leading-relaxed">
+                            Next-generation neural architecture. Limited to 500 units worldwide. Access granted to Tier-1 operators only.
+                        </p>
+<button class="px-8 py-4 bg-primary text-background-dark font-black rounded-lg uppercase tracking-tighter hover:scale-105 transition-transform glow-cyan">
+                            Claim Neural Link Access
+                        </button>
+</div>
+<div class="flex flex-col items-center md:items-end justify-center space-y-4">
+<div class="grid grid-cols-4 gap-4 w-full max-w-md">
+<div class="glass p-4 rounded-xl flex flex-col items-center">
+<span class="font-mono text-3xl font-bold text-white">02</span>
+<span class="text-[10px] text-primary uppercase font-mono">Days</span>
+</div>
+<div class="glass p-4 rounded-xl flex flex-col items-center">
+<span class="font-mono text-3xl font-bold text-white">14</span>
+<span class="text-[10px] text-primary uppercase font-mono">Hours</span>
+</div>
+<div class="glass p-4 rounded-xl flex flex-col items-center">
+<span class="font-mono text-3xl font-bold text-white">35</span>
+<span class="text-[10px] text-primary uppercase font-mono">Mins</span>
+</div>
+<div class="glass p-4 rounded-xl flex flex-col items-center">
+<span class="font-mono text-3xl font-bold text-white">59</span>
+<span class="text-[10px] text-primary uppercase font-mono">Secs</span>
+</div>
+</div>
+<div class="text-slate-500 font-mono text-xs italic">
+                            SCANNING FOR BIOMETRIC AUTH... 98%
+                        </div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<h3 class="font-display text-2xl font-black uppercase tracking-tight">Live Drops Grid</h3>
+<div class="h-[1px] w-32 bg-primary/30"></div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 border border-slate-700 rounded hover:border-primary transition-colors">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 border border-slate-700 rounded hover:border-primary transition-colors">
+<span class="material-symbols-outlined">list</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Drop Card 1 -->
+<div class="glass rounded-xl overflow-hidden group hover:border-primary transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="High-end gaming laptop holographic display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDr34iTYgvsLci5DFzn4q1DmlQ4Gggutmp2Mx_tLLpmR5r0spjUxUlclCqJlqRtJwuNOP1qnMwDEskjfCKj26ZdxAQucPNTm9IEslQ2ML2C378FFYvkMsvDhdeFgzn_rIwcLH2GANCRgpujeCk6hz7_8eAh2fSiEF8--O4qhZivhuQjF3L3JuOhwk9r9oF4DRdHsu3klC_bY-DI15_42EMTSPJU8oJa2Zgyag32l_MsQuSUmGF6UMrIMBpHXYI32HxgH1Hv36dltc"/>
+<div class="absolute top-3 right-3 bg-background-dark/80 px-2 py-1 rounded border border-primary/40 text-[10px] font-mono text-primary">
+                                #LVL-09
+                            </div>
+</div>
+<div class="p-5 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-display font-bold text-lg">Quantum Pro Laptop</h4>
+<p class="text-xs text-slate-500 font-mono">S/N: 882-QX-9</p>
+</div>
+<span class="text-primary font-mono font-bold">$2,499</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400 uppercase">Stock Intensity</span>
+<span class="text-primary">12% Remaining</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full glow-cyan" style="width: 12%"></div>
+</div>
+</div>
+<button class="w-full py-3 bg-primary/10 border border-primary/40 rounded-lg text-primary text-xs font-bold uppercase hover:bg-primary hover:text-background-dark transition-all">
+                                Claim Access
+                            </button>
+</div>
+</div>
+<!-- Drop Card 2 -->
+<div class="glass rounded-xl overflow-hidden group hover:border-primary transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Virtual Reality headset with glowing blue lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUF_lbPuzhPM6AwpK-67Dwut6Nzopzldj6enaoA8vSIg6UoDhz_zKZak5CHWUG46AKoESIWhMmRmODr8M20PzQXPE4lnKzeFlcMdlJpfWV0WvdOmTTDa13zqpzKj1JWJLP-xFIfeJkrP1u0fJ8zBpz47trInE7ZOsE4aFWe26Pj-2N6t_DzHM60YONcd60BST4RZ-mSS8xytYf20gsHIEUDymRPK05QchSVYyx-7FIIoJrFKCLJIvKxkljXBqCHuVXpQvssEkrxec"/>
+<div class="absolute top-3 right-3 bg-red-500/20 px-2 py-1 rounded border border-red-500/40 text-[10px] font-mono text-red-400">
+                                CRITICAL STOCK
+                            </div>
+</div>
+<div class="p-5 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-display font-bold text-lg">Neural Link VR</h4>
+<p class="text-xs text-slate-500 font-mono">S/N: VR-X-77</p>
+</div>
+<span class="text-primary font-mono font-bold">$899</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400 uppercase">Stock Intensity</span>
+<span class="text-red-400">5% Remaining</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full shadow-[0_0_8px_rgba(239,68,68,0.5)]" style="width: 5%"></div>
+</div>
+</div>
+<button class="w-full py-3 bg-primary/10 border border-primary/40 rounded-lg text-primary text-xs font-bold uppercase hover:bg-primary hover:text-background-dark transition-all">
+                                Claim Access
+                            </button>
+</div>
+</div>
+<!-- Drop Card 3 -->
+<div class="glass rounded-xl overflow-hidden group hover:border-primary transition-all">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Powerful graphics card with cooling fans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDSJSjJwk5JcrQa2FqfymhgRrOhs43mjurmUWvkkgxEE1MUA1hJRAsoxvlWVySZ7OTu-ObztK3HrNEXZfruJZqYiEks5hHJZKl7aN6QRfwunJf85rRoBDvt_DtD60rT9oSmKG45N0usXMeuOI3iapWtTIjb0XNK096HGVmsX08_mAp5YMFmQ8G266Vwdqh41vydh-kgWkoG8fwed8T3TN1Kmk7WzL2M76675cXDtEqLm1XYIIlIAzUZyk3GrXn2fDhlgVTF9jw23k"/>
+<div class="absolute top-3 right-3 bg-background-dark/80 px-2 py-1 rounded border border-primary/40 text-[10px] font-mono text-primary">
+                                #LVL-04
+                            </div>
+</div>
+<div class="p-5 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-display font-bold text-lg">Titan GPU X</h4>
+<p class="text-xs text-slate-500 font-mono">S/N: T-800-CORE</p>
+</div>
+<span class="text-primary font-mono font-bold">$1,200</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400 uppercase">Stock Intensity</span>
+<span class="text-primary">45% Remaining</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full glow-cyan" style="width: 45%"></div>
+</div>
+</div>
+<button class="w-full py-3 bg-primary/10 border border-primary/40 rounded-lg text-primary text-xs font-bold uppercase hover:bg-primary hover:text-background-dark transition-all">
+                                Claim Access
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<section class="gold-gradient rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="space-y-4 max-w-xl">
+<h3 class="font-display text-2xl font-black text-gold uppercase italic">Member-Only Tier Benefits</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-gold">bolt</span>
+<div>
+<p class="text-sm font-bold text-white">Priority Queue</p>
+<p class="text-xs text-slate-400">Skip the line for all major drops.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-gold">shield_person</span>
+<div>
+<p class="text-sm font-bold text-white">Bot Protection</p>
+<p class="text-xs text-slate-400">Reserved stock for human verified accounts.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-gold">token</span>
+<div>
+<p class="text-sm font-bold text-white">Early Insight</p>
+<p class="text-xs text-slate-400">48-hour head start on all upcoming leaks.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-gold">support_agent</span>
+<div>
+<p class="text-sm font-bold text-white">Direct Comms</p>
+<p class="text-xs text-slate-400">24/7 dedicated concierge service.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="px-8 py-3 bg-gold text-background-dark font-black rounded uppercase text-sm hover:brightness-110 transition-all">
+                        Upgrade To Solar Gold
+                    </button>
+</div>
+</section>
+</main>
+<footer class="mt-auto border-t border-slate-800 bg-background-dark/95 py-12 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-2 space-y-6">
+<div class="flex items-center gap-3">
+<div class="size-6 bg-primary rounded flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-sm font-bold">terminal</span>
+</div>
+<span class="font-display font-black tracking-widest uppercase italic">Elite Deals Command</span>
+</div>
+<div class="bg-black border border-slate-800 p-4 rounded-lg font-mono text-[11px] text-primary/70 overflow-hidden relative">
+<div class="space-y-1">
+<p>&gt; INITIALIZING SECURE LINK...</p>
+<p>&gt; HANDSHAKE ESTABLISHED WITH NODE 44-X</p>
+<p>&gt; PULLING LATEST DROPS FROM GLOBAL CACHE</p>
+<p>&gt; ENCRYPTION LAYER: AES-256 ACTIVE</p>
+<p class="animate-pulse">&gt; WAITING FOR INPUT_</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-mono text-xs font-bold text-slate-500 uppercase tracking-widest">Navigation</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Active Drops</a>
+<a class="hover:text-primary transition-colors" href="#">Upcoming Schedule</a>
+<a class="hover:text-primary transition-colors" href="#">Member Tiers</a>
+<a class="hover:text-primary transition-colors" href="#">Terminal Log</a>
+</nav>
+</div>
+<div class="space-y-4">
+<h4 class="font-mono text-xs font-bold text-slate-500 uppercase tracking-widest">Protocol</h4>
+<nav class="flex flex-col gap-2 text-sm text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Shield</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Op</a>
+<a class="hover:text-primary transition-colors" href="#">System Status</a>
+<a class="hover:text-primary transition-colors" href="#">API Access</a>
+</nav>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between gap-4 font-mono text-[10px] text-slate-600 uppercase">
+<p>© 2024 ELITE DEALS COMMAND CENTER - MA TECH INDUSTRIES</p>
+<div class="flex gap-6">
+<span>LATENCY: 14MS</span>
+<span>SERVER: PROXIMA-9</span>
+<span class="text-primary">ALL SYSTEMS NOMINAL</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
